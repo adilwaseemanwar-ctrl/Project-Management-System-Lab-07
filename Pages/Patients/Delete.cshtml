@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model Hospital_Management_System.Pages.Patients.DeleteModel
+@{
+    ViewData["Title"] = "Delete Patient";
+}
+<h2>Delete Patient</h2>
+<p>Are you sure you want to delete this patient record?</p>
+
+<dl class="row">
+    <dt class="col-sm-2">Patient Name</dt>
+    <dd class="col-sm-10">@Model.Patient.PatientName</dd>
+    <dt class="col-sm-2">Age</dt>
+    <dd class="col-sm-10">@Model.Patient.Age</dd>
+    <dt class="col-sm-2">Disease</dt>
+    <dd class="col-sm-10">@Model.Patient.Disease</dd>
+    <dt class="col-sm-2">Doctor</dt>
+    <dd class="col-sm-10">@Model.Patient.Doctor</dd>
+    <dt class="col-sm-2">Status</dt>
+    <dd class="col-sm-10">@Model.Patient.Status</dd>
+</dl>
+
+<form method="post" asp-route-id="@Model.Patient.Id">
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

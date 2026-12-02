@@ -1,0 +1,46 @@
+@page
+@model Hospital_Management_System.Pages.Patients.IndexModel
+@{
+    ViewData["Title"] = "Patients Management";
+}
+<h2>Hospital Management System</h2>
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add New Patient</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Patient Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Disease</th>
+            <th>Doctor</th>
+            <th>Admission Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var patient in Model.Patients)
+        {
+            <tr>
+                <td>@patient.Id</td>
+                <td>@patient.PatientName</td>
+                <td>@patient.Age</td>
+                <td>@patient.Gender</td>
+                <td>@patient.Phone</td>
+                <td>@patient.Disease</td>
+                <td>@patient.Doctor</td>
+                <td>@patient.AdmissionDate.ToString("dd-MMM-yyyy")</td>
+                <td>@patient.Status</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@patient.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@patient.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

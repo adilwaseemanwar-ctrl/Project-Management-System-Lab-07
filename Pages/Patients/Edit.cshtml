@@ -1,0 +1,54 @@
+@page "{id:int}"
+@model Hospital_Management_System.Pages.Patients.EditModel
+@{
+    ViewData["Title"] = "Edit Patient";
+}
+<h2>Edit Patient</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Patient.Id" />
+    <div class="mb-3">
+        <label asp-for="Patient.PatientName" class="form-label">Patient Name</label>
+        <input asp-for="Patient.PatientName" class="form-control" />
+        <span asp-validation-for="Patient.PatientName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.Age" class="form-label">Age</label>
+        <input asp-for="Patient.Age" type="number" class="form-control" />
+        <span asp-validation-for="Patient.Age" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.Gender" class="form-label">Gender</label>
+        <select asp-for="Patient.Gender" class="form-select">
+            <option>Male</option><option>Female</option><option>Other</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.Phone" class="form-label">Phone</label>
+        <input asp-for="Patient.Phone" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.Disease" class="form-label">Disease / Problem</label>
+        <input asp-for="Patient.Disease" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.Doctor" class="form-label">Assigned Doctor</label>
+        <input asp-for="Patient.Doctor" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.AdmissionDate" class="form-label">Admission Date</label>
+        <input asp-for="Patient.AdmissionDate" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Patient.Status" class="form-label">Status</label>
+        <select asp-for="Patient.Status" class="form-select">
+            <option>Admitted</option><option>Discharged</option><option>Under Treatment</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Patient</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
